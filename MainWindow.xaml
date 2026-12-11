@@ -1,0 +1,121 @@
+﻿<Window x:Class="Lab5_Students.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лабораторна робота №5 — Реєстр студентів"
+        Height="620" Width="920"
+        MinHeight="540" MinWidth="820"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+       
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <TextBlock Text="Група:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox Text="{Binding GroupName, UpdateSourceTrigger=PropertyChanged}" Width="120" Padding="3"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <Button Content="Завантажити JSON" Command="{Binding LoadJsonCommand}" Padding="10,4" Margin="0,0,8,0"/>
+                <Button Content="Зберегти JSON" Command="{Binding SaveJsonCommand}" Padding="10,4"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Панель пошуку, фільтрації та сортування -->
+        <GroupBox Grid.Row="1" Header="Пошук, фільтрація та сортування" Padding="8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Пошук за ім'ям:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="190" Padding="3" Margin="0,0,16,0"/>
+
+                    <TextBlock Text="Мін. середній бал:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Text="{Binding MinAverageMarkText, UpdateSourceTrigger=PropertyChanged}" Width="80" Padding="3" Margin="0,0,16,0"/>
+
+                    <Button Content="Скинути фільтри" Command="{Binding ResetFiltersCommand}" Padding="10,3"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                    <TextBlock Text="Сортувати за:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Button Content="Ім'я (name)" Command="{Binding SortCommand}" CommandParameter="name" Padding="8,3" Margin="0,0,6,0"/>
+                    <Button Content="Вік (age)" Command="{Binding SortCommand}" CommandParameter="age" Padding="8,3" Margin="0,0,6,0"/>
+                    <Button Content="Маса (mass)" Command="{Binding SortCommand}" CommandParameter="mass" Padding="8,3" Margin="0,0,6,0"/>
+                    <Button Content="Середній бал (mark)" Command="{Binding SortCommand}" CommandParameter="mark" Padding="8,3" Margin="0,0,16,0"/>
+
+                    <TextBlock Text="Команда:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Text="{Binding SortFieldInput, UpdateSourceTrigger=PropertyChanged}" Width="80" Padding="3" Margin="0,0,6,0"/>
+                    <Button Content="Виконати" Command="{Binding SortCommand}" CommandParameter="{Binding SortFieldInput}" Padding="8,3"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+    
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="270"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0"
+                      ItemsSource="{Binding StudentsView}"
+                      SelectedItem="{Binding SelectedStudent, Mode=TwoWay}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      SelectionMode="Single"
+                      Margin="0,0,10,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Прізвище та ім'я" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Вік (років)" Binding="{Binding Age}" Width="80"/>
+                    <DataGridTextColumn Header="Маса (кг)" Binding="{Binding Mass, StringFormat=F1}" Width="85"/>
+                    <DataGridTextColumn Header="Оцінки" Binding="{Binding MarksText}" Width="120"/>
+                    <DataGridTextColumn Header="Середній бал" Binding="{Binding AverageMark, StringFormat=F2}" Width="95"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <GroupBox Grid.Column="1" Header="Дані студента" Padding="8">
+                <StackPanel>
+                    <TextBlock Text="ID:" Margin="0,0,0,2"/>
+                    <TextBox Text="{Binding InputId, UpdateSourceTrigger=PropertyChanged}" Padding="3" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Прізвище та ім'я:" Margin="0,0,0,2"/>
+                    <TextBox Text="{Binding InputName, UpdateSourceTrigger=PropertyChanged}" Padding="3" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Вік:" Margin="0,0,0,2"/>
+                    <TextBox Text="{Binding InputAge, UpdateSourceTrigger=PropertyChanged}" Padding="3" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Маса (кг):" Margin="0,0,0,2"/>
+                    <TextBox Text="{Binding InputMass, UpdateSourceTrigger=PropertyChanged}" Padding="3" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Оцінки (через кому):" Margin="0,0,0,2"/>
+                    <TextBox Text="{Binding InputMarks, UpdateSourceTrigger=PropertyChanged}" Padding="3" Margin="0,0,0,12"/>
+
+                    <Button Content="Додати (Add)" Command="{Binding AddCommand}" Padding="8,4" Margin="0,0,0,6"/>
+                    <Button Content="Оновити (Update)" Command="{Binding UpdateCommand}" Padding="8,4" Margin="0,0,0,6"/>
+                    <Button Content="Вилучити (Remove)" Command="{Binding RemoveCommand}" Padding="8,4" Margin="0,0,0,6"/>
+                    <Button Content="Очистити поля" Command="{Binding ClearFormCommand}" Padding="8,4"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+ 
+        <Border Grid.Row="3" BorderBrush="Gray" BorderThickness="1" Padding="6" Margin="0,0,0,6">
+            <TextBlock Text="{Binding LinqSummaryText}" TextWrapping="Wrap"/>
+        </Border>
+
+       
+        <TextBlock Grid.Row="4" Text="{Binding StatusText}"/>
+    </Grid>
+</Window>
